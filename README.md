@@ -175,34 +175,6 @@ npm run dev
 npm run build
 ```
 
-## 배포 (rsync)
-
-1. `.env.deploy.example`을 `.env.deploy`로 복사
-   ```bash
-   cp .env.deploy.example .env.deploy
-   ```
-
-2. 서버 정보 입력
-   ```
-   DEPLOY_USER=deploy
-   DEPLOY_HOST=your-server.com
-   DEPLOY_PATH=/var/www/todo
-   ```
-
-3. SSH 키 인증 (한 번만)
-   ```bash
-   ssh-copy-id deploy@your-server.com
-   ```
-
-4. 배포
-   ```bash
-   npm run deploy         # 실제 배포
-   npm run deploy:dry     # 미리보기
-   npm run deploy:watch   # 파일 변경 감지 자동 배포
-   ```
-
-> SPA 라우팅을 쓰므로 서버에서 모든 경로를 `index.html`로 fallback하도록 설정 필요 (nginx의 `try_files $uri /index.html;` 등).
-
 ## 새 기능을 추가할 때
 
 1. **새 도메인** → `src/features/<name>/{components, hooks, types, schema, constants, index}` 생성
@@ -211,9 +183,9 @@ npm run build
 4. **여러 곳에서 쓸 UI** → `src/common/components/`
 5. **여러 곳에서 쓸 훅** → `src/common/hooks/`
 
-## 참고
+## 참고(질문 및 피드백 영역)
+우선 늦게 제출드린 점 죄송합니다. 몸이 안좋아서 2일간 휴가내고 밀린 업무를 하느라 이제야 말씀드리네요.<br/>
+디렉토리 기본 구조를 ai를 통해 잡아보았고, 추가로 수정할 부분은 수동으로 작업했습니다.<br/>
+디렉토리 구조에 대해 좀 더 정리를 해야할 것 같고, 관련 자료를 찾아서 공부 예정입니다.<br/>
 
-- [Bulletproof React](https://github.com/alan2207/bulletproof-react) — feature 기반 구조의 직접적인 레퍼런스
-- [Feature-Sliced Design](https://feature-sliced.design/) — 더 형식화된 feature 기반 아키텍처
-- [React Router v7](https://reactrouter.com/) — 라우팅
-- [react-hook-form](https://react-hook-form.com/) + [zod](https://zod.dev/) — 폼 + 검증
+추가로 예전부터 든 생각은 "MFE"구조로 vue, react 각각의 언어를 동시에 띄워서 개인 포트폴리오로 만들고 싶은데 메리트나 경쟁력이 있을지 궁금합니다..!
